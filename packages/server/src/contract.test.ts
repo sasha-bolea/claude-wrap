@@ -145,7 +145,7 @@ describe.each(TRANSPORTS)('protocol contract ($name)', (current) => {
     connection = connectOver(net)
     connection.start()
     const state = await until((s) => s.status === 'connected' && s.tabs !== undefined)
-    expect(state.welcome).toMatchObject({ protocolVersion: PROTOCOL_VERSION, backendId: 'b1', sdkVersion: '0.3.287', cliVersion: '2.1.287' })
+    expect(state.welcome).toMatchObject({ protocolVersion: PROTOCOL_VERSION, backendId: 'b1', sdkVersion: '0.3.322', cliVersion: '2.1.322' })
     expect(state.welcome?.coreVersion).toMatch(/^\d+\.\d+\.\d+/)
   })
 

@@ -28,7 +28,9 @@ const RISKY_SETTINGS = [
 // Reviewed and not shown: managed-only (policyHelper, forceLoginGatewayUrl, allowedMcpServers, deniedMcpServers,
 // strict/allowed/blockedMarketplaces, disableCommandPluginSources), restrictive (disableAllHooks,
 // allowManagedHooksOnly), ignored in project files (footerLinksRegexes) or harmless (attribution,
-// respondToBashCommands, prUrlTemplate).
+// respondToBashCommands, prUrlTemplate). `permissions` is shown by the gate (allow, defaultMode, additionalDirectories);
+// its other keys are restrictive or read only from --settings. disableWindowsBashCommandSplit is managed-only;
+// sshHostCommands is read by Claude Desktop only, never from project files.
 export const CLASSIFIED_SETTINGS: readonly string[] = [
   ...HELPERS,
   ...RISKY_SETTINGS,
@@ -48,7 +50,10 @@ export const CLASSIFIED_SETTINGS: readonly string[] = [
   'footerLinksRegexes',
   'attribution',
   'respondToBashCommands',
-  'prUrlTemplate'
+  'prUrlTemplate',
+  'permissions',
+  'disableWindowsBashCommandSplit',
+  'sshHostCommands'
 ]
 // Default modes that skip prompts.
 const RISKY_DEFAULT_MODES = ['acceptEdits', 'auto', 'dontAsk', 'bypassPermissions']
