@@ -8,3 +8,6 @@ dist/
 docs/reference/sdk-probe.local.json
 # Live preview of the UI (deploy/preview): fake Home, state and Claude folder
 .preview/
+docs/STATO.md
+docs/storico-sessioni.md
+CLAUDE.local.md

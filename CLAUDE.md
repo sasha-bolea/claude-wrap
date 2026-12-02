@@ -87,15 +87,12 @@ deploy/             install.sh (--when-idle), rollback.sh, systemd units (servic
 - Do not run multi-agent review workflows without telling Sasha the cost first (they exhausted the 5-hour subscription quota before).
 
 ## 7. Docs references
-- [docs/STATO.md](docs/STATO.md) — current state, decisions, backlog
 - [docs/brief.md](docs/brief.md) — what and why
-- [docs/piano.md](docs/piano.md) — **project addition**: approved plan, phases with "done" criteria
 - [docs/architettura.md](docs/architettura.md) — structure, protocol, data model, processes, security, test plan
 - [docs/design-system.md](docs/design-system.md) — UI rules and catalogue
 - [docs/bug-risolti.md](docs/bug-risolti.md) — solved bugs (incl. the first attempt's)
 - [docs/procedure.md](docs/procedure.md) — runbook
 - [docs/deploy.md](docs/deploy.md) — home server install, automatic updates, rollback, logs
-- [docs/note-rilascio.md](docs/note-rilascio.md) — licence and subscription constraints
 - [docs/reference/cli-census.md](docs/reference/cli-census.md) — every CLI feature (+ Part D: SDK control protocol)
 - [docs/reference/parity-map.md](docs/reference/parity-map.md) — each census entry → how the GUI covers it
 - [docs/reference/athome-command.md](docs/reference/athome-command.md) — the `athome` command: how a person or Claude uses AtHome from the server
