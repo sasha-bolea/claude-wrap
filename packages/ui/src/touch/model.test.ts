@@ -38,6 +38,7 @@ describe('touch model', () => {
     // ...and that colour wins over the other sessions' states.
     expect(folderBadgeClass({ state: 'working', unseen: true })).toBe('badge unseen')
     expect(folderBadgeClass({ state: 'working', unseen: false })).toBe('badge working')
+    expect(folderBadgeClass({ state: 'waiting', unseen: true })).toBe('badge waiting')
     expect(sessionState(tab('/x', 'starting'))).toBe('working')
     expect(sessionState(tab('/x', 'dormant'))).toBe('idle')
   })

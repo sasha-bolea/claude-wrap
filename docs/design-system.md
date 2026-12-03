@@ -115,7 +115,7 @@ has its own Back; a new chat closes the panel; "Menziona in chat" / "Usa nel mes
 Examples: [TouchApp.tsx:24](../packages/ui/src/touch/TouchApp.tsx#L24), [TouchApp.tsx:468](../packages/ui/src/touch/TouchApp.tsx#L468).
 
 ### Device and screens — `.device`, `.screen-host`, `.screen` (`.enter`, `.dragging`), `.scroll`, `.pad` (`.tight`, `.settings`)
-`.device`: the app box (full screen on a phone or touch device, a framed 410 px box on a wide screen). `.screen-host`
+`.device`: the app box (always the whole window: on a phone, a touch device or a desktop window of any width). `.screen-host`
 wraps each stack entry (`display: contents`, `hidden` below the top). `.screen`: one screen — top bar, `.scroll` body
 with a `.pad` grid (16 px gaps; `.tight` 10 px; `.settings` 22 px), optional `.sticky-actions`.
 Examples: [TouchApp.tsx:326](../packages/ui/src/touch/TouchApp.tsx#L326), [TouchApp.tsx:339](../packages/ui/src/touch/TouchApp.tsx#L339), [FilesScreen.tsx:226](../packages/ui/src/touch/FilesScreen.tsx#L226).
@@ -174,7 +174,7 @@ Examples: [HomeScreen.tsx:166](../packages/ui/src/touch/HomeScreen.tsx#L166), [H
 ### Cards, chips, badges — `.card` (`.compact`, `.bad`), `.chip` (`.changed`), `.badge` (`.waiting`, `.working`, `.error`, `.unseen`)
 `.card`: a framed block (session info in the menu, error and trust notices, the 🔜 placeholder). `.chip`: small
 state words (draft, queued, "this one"); `.chip.changed`: new / changed by Claude. `.badge`: the session state dot,
-pulsing while it waits for you (`Badge` component, with its meaning for screen readers); `.unseen`: an idle dot in the accent colour, not pulsing, while Claude finished and nobody looked at the chat yet (core's `TabMeta.unseen`; the words stay "idle"). Folder rows take it too when one of their chats is unseen, and there it wins over the other sessions' states (`folderBadgeClass` in [model.ts](../packages/ui/src/touch/model.ts)).
+pulsing while it waits for you (`Badge` component, with its meaning for screen readers); `.unseen`: an idle dot in the accent colour, not pulsing, while Claude finished and nobody looked at the chat yet (core's `TabMeta.unseen`; the words stay "idle"). Folder rows take it too when one of their chats is unseen, and there it wins over working and error sessions (a waiting one keeps its pulsing dot) (`folderBadgeClass` in [model.ts](../packages/ui/src/touch/model.ts)).
 Examples: [ChatScreen.tsx:346](../packages/ui/src/touch/ChatScreen.tsx#L346), [FilesScreen.tsx:243](../packages/ui/src/touch/FilesScreen.tsx#L243), [parts.tsx:113](../packages/ui/src/touch/parts.tsx#L113).
 
 ### Conversation — `.chat-body`, `.conversation`, `.msg-user` (`.pending`, `.pressed`, `.pending-note`), `.msg-user-row`, `.send-now`, `.unsend`, `.msg-ai`, `.msg-peer` (`.from`), `.think`, `.tool`, `.working-line`, `.working-mini`, `.turn-end`, `.compacted` (`.model-line`), `.code-block` (`.copy-code`)
@@ -239,8 +239,6 @@ and whether a terminal opens first) and adds a third `.button.wide` "Sì, sempre
 asking for terminal writes until it closes or core restarts. Example: [Conversation.tsx:474](../packages/ui/src/touch/Conversation.tsx#L474).
 Examples: [Conversation.tsx:354](../packages/ui/src/touch/Conversation.tsx#L354), [Conversation.tsx:364](../packages/ui/src/touch/Conversation.tsx#L364).
 
-### Conversation scroll indicator — `.scroll-thumb` (`.on`)
-On touch screens (`pointer: coarse`) the native indicator of `.conversation` is hidden (iOS draws it down behind the
 ### Checklists — `li.task-list-item`, `.task-box`
 A markdown checklist (`- [ ]` / `- [x]`) shows its boxes without a bullet, in the accent colour. In Claude's replies in
 a chat each box takes a tap: `TaskBox` in [Markdown.tsx](../packages/ui/src/Markdown.tsx#L57) wraps it in a `label.task-box`
@@ -250,6 +248,8 @@ as Claude wrote it; a refused tick goes back with a toast (`useChecks` in [Conve
 Everywhere else (plans, file previews, other sessions' messages) the boxes stay read only, as written.
 Example: [Conversation.tsx:275](../packages/ui/src/touch/Conversation.tsx#L275).
 
+### Conversation scroll indicator — `.scroll-thumb` (`.on`)
+On touch screens (`pointer: coarse`) the native indicator of `.conversation` is hidden (iOS draws it down behind the
 dock's blur and cannot inset it); a thin thumb runs from the top of the chat to just above the dock, shows while
 scrolling and fades out. Mouse screens keep the native scrollbar.
 While it shows (`.on`) it can be grabbed like iOS's own: an invisible 44 px hit area on the right edge (the `::before`,
